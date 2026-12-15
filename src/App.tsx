@@ -184,7 +184,7 @@ export default function App() {
 
 // Shared constants and types - these would normally be in separate files
 const pages = [['home', 'Home'], ['about', 'About'], ['services', 'Services'], ['projects', 'Projects'], ['export', 'Export'], ['reviews', 'Reviews'], ['contact', 'Contact']] as const
-const section = 'py-16 md:py-[88px]'
+const section = 'py-12 md:py-20 lg:py-24 xl:py-32'
 const h2 = 'text-[clamp(2.25rem,5.3vw,4.25rem)] leading-[.99] font-bold tracking-[-.065em] text-balance'
 
 // Shared component stubs - in production these would be imported from their respective files

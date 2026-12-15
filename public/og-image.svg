@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#111827"/>
+  <!-- Accent bar -->
+  <rect x="0" y="0" width="1200" height="10" fill="#f97316"/>
+  <!-- Text -->
+  <text x="60" y="80" fill="white" font-family="Inter, sans-serif" font-size="48" font-weight="bold">Built with Precision.</text>
+  <text x="60" y="140" fill="white" font-family="Inter, sans-serif" font-size="48" font-weight="bold">Made to Last.</text>
+  <text x="60" y="200" fill="#f0d8c0" font-family="Inter, sans-serif" font-size="24">Custom Metal Fabrication &amp; Welding | Hetauda, Nepal</text>
+</svg>
