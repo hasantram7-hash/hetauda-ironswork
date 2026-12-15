@@ -158,6 +158,13 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage }, injectTo: 'head' },
           )
         }
+        // Support SVG as og:image source
+        if (config.openGraph?.image && config.openGraph.image.endsWith('.svg')) {
+          tags.push(
+            { tag: 'meta', attrs: { property: 'og:image', content: config.openGraph.image }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:image', content: config.openGraph.image }, injectTo: 'head' },
+          )
+        }
 
         if (googleAnalyticsId) {
           tags.push(

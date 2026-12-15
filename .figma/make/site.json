@@ -1,8 +1,21 @@
 {
-  "title": "hetauda-ironworks",
-  "description": "Hetauda Ironworks - Custom Metal Fabrication, Welding, and Metal Products from Hetauda, Nepal",
+  "title": "Hetauda Ironworks",
+  "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
   "robots": {
-    "index": true
+    "index": true,
+    "follow": true
+  },
+  "openGraph": {
+    "image": "/og-image.svg",
+    "title": "Hetauda Ironworks | Custom Metal Fabrication & Welding in Nepal",
+    "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
+    "site_name": "Hetauda Ironworks"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Hetauda Ironworks | Custom Metal Fabrication & Welding in Nepal",
+    "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
+    "image": "/og-image.svg"
   },
   "accessibility": {
     "addBypassLinks": false,
