@@ -1,0 +1,11 @@
+{
+  "title": "hetauda-ironworks",
+  "description": "Hetauda Ironworks - Custom Metal Fabrication, Welding, and Metal Products from Hetauda, Nepal",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
