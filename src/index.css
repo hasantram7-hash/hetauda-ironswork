@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --color-coal: #111827;
+  --color-steel: #374151;
+  --color-ember: #f97316;
+  --color-paper: #f8f7f4;
+  --color-rule: #e5e7eb;
+  --color-forge-green: #16a34a;
+  --radius-tool: 4px;
+  --color-panel: #fff;
+  --color-muted-panel: #eeede9;
+  --color-ink: #111827;
+  --color-foundry: #17191b;
+  --color-graphite: #24282b;
+  --color-linen: #f4f2ed;
+  --color-alloy: #858b8e;
+  --color-copper: #c66a3d;
+  --color-oxide: #8e4224;
+  --color-line: #d8d4cc;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #131923;
+  --color-panel: #1c2533;
+  --color-muted-panel: #202938;
+  --color-ink: #f1f5f9;
+  --color-steel: #c3cfdf;
+  --color-rule: #435168;
+}
+
+@keyframes drawer {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes arrive {
+  from { opacity: .55; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-dissolve {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes foundry-reveal {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .foundry-reveal {
+      animation: foundry-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+@keyframes skeleton {
+  from { background-position: 110% 0; }
+  to { background-position: -110% 0; }
+}
+
+@layer utilities {
+  [data-theme='dark'] :is(main,header,dialog) :is(.bg-white,.hover\:bg-white:hover):not(.theme-fixed) { background-color: var(--color-panel); }
+  [data-theme='dark'] :is(main,header,dialog) .text-coal:not(.theme-fixed) { color: var(--color-ink); }
+  [data-theme='dark'] :is(main,header,dialog) .hover\:text-coal:hover { color: var(--color-ink); }
+  [data-theme='dark'] :is(main,header,dialog) :is(.border-coal\/10,.border-coal\/20,.border-coal\/25) { border-color: var(--color-rule); }
+  [data-theme='dark'] :is(main,dialog) .text-red-800 { color: #fecaca; }
+  [data-theme='dark'] main .bg-green-50 { background-color: #16392e; }
+  [data-theme='dark'] main .text-green-800 { color: #bbf7d0; }
+  [data-theme='dark'] main .bg-\[\#e9e8e2\] { background-color: var(--color-muted-panel); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic:hover { transform: translate(var(--mag-x, 0), var(--mag-y, 0)); }
+  .magnetic:hover::after { animation: shine .75s ease-out both; }
+  [data-forge-cursor='on'] :is(header, main, footer, nav, aside):not(dialog *) { cursor: none; }
+  [data-forge-cursor='on'] :is(a, button:not(:disabled), summary):not(dialog *) { cursor: none; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { @apply bg-paper font-sans text-ink; }
+  h1, h2, h3 { @apply font-display; }
+  button:not(:disabled), summary { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
