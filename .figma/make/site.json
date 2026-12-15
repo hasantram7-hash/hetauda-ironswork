@@ -1,19 +1,22 @@
 {
-  "title": "Hetauda Ironworks",
+  "title": "Hetauda Ironworks | Built with Precision. Made to Last.",
   "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
+  "icons": {
+    "icon": "/favicon.svg"
+  },
   "robots": {
     "index": true,
     "follow": true
   },
   "openGraph": {
     "image": "/og-image.svg",
-    "title": "Hetauda Ironworks | Custom Metal Fabrication & Welding in Nepal",
+    "title": "Hetauda Ironworks | Built with Precision. Made to Last.",
     "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
     "site_name": "Hetauda Ironworks"
   },
   "twitter": {
     "card": "summary_large_image",
-    "title": "Hetauda Ironworks | Custom Metal Fabrication & Welding in Nepal",
+    "title": "Hetauda Ironworks | Built with Precision. Made to Last.",
     "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
     "image": "/og-image.svg"
   },
