@@ -17,6 +17,19 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
+      rollupOptions: {
+        input: [
+          'index.html',
+          'home.html',
+          'about.html',
+          'services.html',
+          'products.html',
+          'projects.html',
+          'bulk-export.html',
+          'export.html',
+          'contact.html',
+        ].map((file) => path.resolve(__dirname, file)),
+      },
     },
     plugins: [
 react(),
