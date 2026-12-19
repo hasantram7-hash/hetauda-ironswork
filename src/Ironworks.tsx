@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, MouseEvent, ReactNode } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AdminRoutes } from "./pages/admin/AdminRoutes";
+import { StoriesPage } from "./pages/StoriesPage";
+import { StoryDetailPage } from "./pages/StoryDetailPage";
 import { brand, media, services, products, projects, photography } from "./ironworks-content";
+import { container, pad, h2, Kicker, Heading, DetailHero, Picture, Icon, Mark, Wordmark } from "./components/shared";
 
 const nav = [
   ["/", "Home"],
@@ -37,10 +42,6 @@ function normalizePath(path: string) {
   if (clean === "/home") return "/";
   return clean === "/export" ? "/bulk-export" : clean;
 }
-const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[72px]";
-const pad = "py-15 md:py-22 xl:py-27";
-const h2 =
-  "text-[clamp(2.25rem,5.3vw,4.25rem)] leading-[.99] font-bold tracking-[-.065em] text-balance";
 const button =
   "inline-flex min-h-12 items-center justify-center gap-3 rounded-[3px] px-5 py-3 text-sm font-bold transition-colors";
 const primary = `${button} bg-copper text-foundry hover:bg-[#dd875c] active:bg-[#ed976b]`;
@@ -48,142 +49,6 @@ const outline = `${button} border border-foundry/30 text-foundry hover:bg-foundr
 const darkOutline = `${button} border border-white/45 text-white hover:bg-white hover:text-foundry`;
 const smallLink =
   "inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:underline underline-offset-4";
-const icons: Record<string, string> = {
-  arrow: "M3 12h17m-6-6 6 6-6 6",
-  diagonal: "M5 19 19 5M8 5h11v11",
-  down: "M12 3v17m-6-6 6 6 6-6",
-  pin: "M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z",
-  menu: "M3 6h18M3 12h18M3 18h18",
-  close: "m5 5 14 14M19 5 5 19",
-  left: "m15 5-7 7 7 7",
-  right: "m9 5 7 7-7 7",
-  plus: "M12 5v14M5 12h14",
-  check: "m4 12 5 5L20 6",
-  beam: "M3 3h18v4h-7v10h7v4H3v-4h7V7H3z",
-  spark: "m12 2-1 7 4 2-3 11 1-8-5-2 4-10ZM4 5l2 3m14-3-2 3M3 15l3-1m12 0 3 1",
-  measure: "m3 16 13-13 5 5L8 21Zm6-6 2 2m1-5 2 2m1-5 2 2",
-  layers: "m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5",
-  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20Z",
-  photo: "M3 6h5l2-3h4l2 3h5v14H3zm13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0Z",
-  mail: "M3 5h18v14H3z m0 1 9 7 9-7",
-  phone: "M6 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 4a1 1 0 0 1 1-1z",
-};
-function Icon({ name, size = 20 }: { name: string; size?: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.65"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0"
-    >
-      <path d={icons[name]} />
-    </svg>
-  );
-}
-function Mark({ size = 40 }: { size?: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 40 40"
-      fill="none"
-      className="shrink-0 text-copper"
-    >
-      <path d="M3 7h7v25H3zM30 7h7v25h-7zM12 21l16-10v8L12 29z" fill="currentColor" />
-      <path d="M3 36h34" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-function Wordmark() {
-  return (
-    <a
-      href="/"
-      className="inline-flex min-h-11 items-center gap-2.5"
-      aria-label={`${brand.name} home`}
-    >
-      <Mark />
-      <span className="font-display text-lg leading-[.94] font-bold tracking-[-.025em]">
-        {brand.wordmark[0]}
-        <span className="mt-1 block font-sans text-xs tracking-[.16em]">{brand.wordmark[1]}</span>
-      </span>
-    </a>
-  );
-}
-function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <p
-      className={`flex items-center gap-2.5 text-sm font-bold tracking-[.105em] uppercase ${dark ? "text-[#f0ae8e]" : "text-oxide"}`}
-    >
-      <span className="h-px w-6 shrink-0 bg-current" />
-      {children}
-    </p>
-  );
-}
-function Heading({
-  tag,
-  title,
-  copy,
-  dark = false,
-}: {
-  tag: string;
-  title: string;
-  copy?: string;
-  dark?: boolean;
-}) {
-  return (
-    <div>
-      <Kicker dark={dark}>{tag}</Kicker>
-      <h2 className={`${h2} mt-3`}>{title}</h2>
-      {copy && (
-        <p className={`mt-4 max-w-[58ch] leading-7 ${dark ? "text-[#ddd9d1]" : "text-[#4d5050]"}`}>
-          {copy}
-        </p>
-      )}
-    </div>
-  );
-}
-function Picture({
-  id,
-  className = "",
-  eager = false,
-  decorative = false,
-}: {
-  id: keyof typeof media;
-  className?: string;
-  eager?: boolean;
-  decorative?: boolean;
-}) {
-  const [failed, setFailed] = useState(false);
-  const img = media[id];
-  return failed ? (
-    <div
-      role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : img.alt}
-      className={`grid place-items-center bg-graphite p-4 text-center text-sm text-white ${className}`}
-    >
-      <span className="grid justify-items-center gap-2">
-        <Icon name="photo" />
-        Reference image unavailable
-      </span>
-    </div>
-  ) : (
-    <img
-      src={`/reference/${img.file}.webp`}
-      alt={decorative ? "" : img.alt}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-      onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
-    />
-  );
-}
 function Modal({
   label,
   onClose,
@@ -1745,60 +1610,60 @@ export default function Ironworks() {
     };
   }, [path]);
 
-  const page =
-    path === "/" ? (
-      <HomePage onPick={setOffer} onEnquire={setEnquiry} />
-    ) : path === "/about" ? (
-      <AboutPage />
-    ) : path === "/services" ? (
-      <ServicesPage onEnquire={setEnquiry} />
-    ) : path === "/products" ? (
-      <ProductsPage onEnquire={setEnquiry} />
-    ) : path === "/projects" ? (
-      <ProjectsPage onEnquire={setEnquiry} />
-    ) : path === "/bulk-export" ? (
-      <BulkExportPage onEnquire={setEnquiry} />
-    ) : path === "/contact" ? (
-      <ContactPage brief={brief} version={version} />
-    ) : (
-      <NotFoundPage />
-    );
+  const page = (
+    <Routes>
+      <Route path="/" element={<HomePage onPick={setOffer} onEnquire={setEnquiry} />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/services" element={<ServicesPage onEnquire={setEnquiry} />} />
+      <Route path="/products" element={<ProductsPage onEnquire={setEnquiry} />} />
+      <Route path="/projects" element={<ProjectsPage onEnquire={setEnquiry} />} />
+      <Route path="/bulk-export" element={<BulkExportPage onEnquire={setEnquiry} />} />
+      <Route path="/contact" element={<ContactPage brief={brief} version={version} />} />
+      <Route path="/stories" element={<StoriesPage />} />
+      <Route path="/story/:slug" element={<StoryDetailPage />} />
+      <Route path="/admin/*" element={<AdminRoutes />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+
   const offerClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && offer)
       setEnquiry(offer.title);
   };
   return (
-    <div className="bg-linen text-foundry">
-      <a
-        href="#main-content"
-        className="fixed top-2 left-2 z-50 -translate-y-[150%] bg-white p-3 font-bold focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <Header scrolled={scrolled} active={path} />
-      <main id="main-content" ref={main} tabIndex={-1} className="focus:outline-none" key={path}>
-        {page}
-      </main>
-      <Footer />
-      {offer && (
-        <Modal label={offer.title} onClose={() => setOffer(null)}>
-          <Picture id={offer.image} className="max-h-[42dvh] w-full" />
-          <div className="p-5 md:p-8">
-            <Kicker>{offer.category} / Reference image</Kicker>
-            <h2 className="mt-2 text-3xl font-bold md:text-4xl">{offer.title}</h2>
-            <p className="mt-2 mb-5 max-w-[56ch] leading-7 text-[#4d5050]">
-              {offer.desc} Exact scope, materials and availability are confirmed during enquiry.
-            </p>
-            <a
-              href={path === "/" ? "#contact" : "/contact#quote"}
-              className={primary}
-              onClick={offerClick}
-            >
-              Enquire About {offer.title} <Icon name="arrow" size={17} />
-            </a>
-          </div>
-        </Modal>
-      )}
-    </div>
+    <BrowserRouter>
+      <div className="bg-linen text-foundry">
+        <a
+          href="#main-content"
+          className="fixed top-2 left-2 z-50 -translate-y-[150%] bg-white p-3 font-bold focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Header scrolled={scrolled} active={path} />
+        <main id="main-content" ref={main} tabIndex={-1} className="focus:outline-none" key={path}>
+          {page}
+        </main>
+        <Footer />
+        {offer && (
+          <Modal label={offer.title} onClose={() => setOffer(null)}>
+            <Picture id={offer.image} className="max-h-[42dvh] w-full" />
+            <div className="p-5 md:p-8">
+              <Kicker>{offer.category} / Reference image</Kicker>
+              <h2 className="mt-2 text-3xl font-bold md:text-4xl">{offer.title}</h2>
+              <p className="mt-2 mb-5 max-w-[56ch] leading-7 text-[#4d5050]">
+                {offer.desc} Exact scope, materials and availability are confirmed during enquiry.
+              </p>
+              <a
+                href={path === "/" ? "#contact" : "/contact#quote"}
+                className={primary}
+                onClick={offerClick}
+              >
+                Enquire About {offer.title} <Icon name="arrow" size={17} />
+              </a>
+            </div>
+          </Modal>
+        )}
+      </div>
+    </BrowserRouter>
   );
 }

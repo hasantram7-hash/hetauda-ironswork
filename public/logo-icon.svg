@@ -1,0 +1,45 @@
+<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="copperGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c66a3d"/>
+      <stop offset="50%" stop-color="#d47a4a"/>
+      <stop offset="100%" stop-color="#e08a5a"/>
+    </linearGradient>
+    <linearGradient id="steelGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#17191b"/>
+      <stop offset="50%" stop-color="#24282b"/>
+      <stop offset="100%" stop-color="#17191b"/>
+    </linearGradient>
+    <filter id="metalGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Circular background -->
+  <circle cx="30" cy="30" r="28" fill="url(#steelGradient)" filter="url(#metalGlow)"/>
+  <circle cx="30" cy="30" r="27" fill="none" stroke="url(#copperGradient)" stroke-width="1.5"/>
+
+  <!-- Industrial Mark centered -->
+  <g transform="translate(5, 14)">
+    <!-- Main structural beam -->
+    <rect x="0" y="8" width="50" height="12" rx="2" fill="url(#steelGradient)" filter="url(#metalGlow)"/>
+    <!-- Top flange -->
+    <rect x="-3" y="4" width="56" height="4" rx="1" fill="url(#steelGradient)"/>
+    <!-- Bottom flange -->
+    <rect x="-3" y="22" width="56" height="4" rx="1" fill="url(#steelGradient)"/>
+
+    <!-- Weld seam - copper accent -->
+    <line x1="25" y1="4" x2="25" y2="26" stroke="url(#copperGradient)" stroke-width="3" stroke-linecap="round" filter="url(#metalGlow)"/>
+    <circle cx="25" cy="15" r="4" fill="url(#copperGradient)" filter="url(#metalGlow)"/>
+
+    <!-- Rivet details -->
+    <circle cx="8" cy="14" r="2.5" fill="#3a3f44"/>
+    <circle cx="42" cy="14" r="2.5" fill="#3a3f44"/>
+    <circle cx="8" cy="14" r="1.2" fill="#5a6066"/>
+    <circle cx="42" cy="14" r="1.2" fill="#5a6066"/>
+  </g>
+</svg>
