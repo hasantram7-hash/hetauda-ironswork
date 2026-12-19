@@ -4,9 +4,8 @@ import {
   signOut,
   onAuthStateChanged,
   type User,
-  type Auth,
 } from "firebase/auth";
-import { auth } from "../lib/firebase";
+import { auth, hasFirebaseConfig } from "../lib/firebase";
 
 interface AuthContextType {
   user: User | null;
@@ -14,6 +13,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   isAdmin: boolean;
+  isConfigured: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -24,6 +24,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
+    if (!hasFirebaseConfig || !auth) {
+      setLoading(false);
+      setIsAdmin(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setIsAdmin(!!currentUser);
@@ -34,15 +40,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
+    if (!auth) throw new Error("Firebase not configured");
     await signInWithEmailAndPassword(auth, email, password);
   };
 
   const logout = async () => {
+    if (!auth) throw new Error("Firebase not configured");
     await signOut(auth);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, isAdmin }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, isAdmin, isConfigured: hasFirebaseConfig }}>
       {children}
     </AuthContext.Provider>
   );
