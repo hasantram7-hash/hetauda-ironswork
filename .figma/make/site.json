@@ -1,6 +1,6 @@
 {
-  "title": "Hetauda Ironworks | Built with Precision. Made to Last.",
-  "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
+  "title": "Radheshyam Kreeshi Aujar | Custom Metal Fabrication & Welding | Hetauda, Nepal",
+  "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal | Established 2055 BS",
   "icons": {
     "icon": "/favicon.svg"
   },
@@ -10,14 +10,14 @@
   },
   "openGraph": {
     "image": "/og-image.svg",
-    "title": "Hetauda Ironworks | Built with Precision. Made to Last.",
-    "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
-    "site_name": "Hetauda Ironworks"
+    "title": "Radheshyam Kreeshi Aujar | Custom Metal Fabrication & Welding | Hetauda, Nepal",
+    "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal | Established 2055 BS",
+    "site_name": "Radheshyam Kreeshi Aujar"
   },
   "twitter": {
     "card": "summary_large_image",
-    "title": "Hetauda Ironworks | Built with Precision. Made to Last.",
-    "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal",
+    "title": "Radheshyam Kreeshi Aujar | Custom Metal Fabrication & Welding | Hetauda, Nepal",
+    "description": "Custom Metal Fabrication & Welding | Hetauda, Nepal | Established 2055 BS",
     "image": "/og-image.svg"
   },
   "accessibility": {
