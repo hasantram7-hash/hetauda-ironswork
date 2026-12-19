@@ -1,10 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#111827"/>
-  <!-- Accent bar -->
-  <rect x="0" y="0" width="1200" height="10" fill="#f97316"/>
-  <!-- Text -->
-  <text x="60" y="80" fill="white" font-family="Inter, sans-serif" font-size="48" font-weight="bold">Built with Precision.</text>
-  <text x="60" y="140" fill="white" font-family="Inter, sans-serif" font-size="48" font-weight="bold">Made to Last.</text>
-  <text x="60" y="200" fill="#f0d8c0" font-family="Inter, sans-serif" font-size="24">Custom Metal Fabrication &amp; Welding | Hetauda, Nepal</text>
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17191b"/>
+      <stop offset="50%" stop-color="#131516"/>
+      <stop offset="100%" stop-color="#0f1011"/>
+    </linearGradient>
+    <linearGradient id="copperGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c66a3d"/>
+      <stop offset="50%" stop-color="#d47a4a"/>
+      <stop offset="100%" stop-color="#e08a5a"/>
+    </linearGradient>
+    <linearGradient id="steelGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#17191b"/>
+      <stop offset="50%" stop-color="#24282b"/>
+      <stop offset="100%" stop-color="#17191b"/>
+    </linearGradient>
+    <filter id="metalGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGradient)"/>
+
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="url(#copperGradient)" stroke-width="0.5" opacity="0.08"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Copper accent bar at top -->
+  <rect x="0" y="0" width="1200" height="6" fill="url(#copperGradient)"/>
+
+  <!-- Logo mark (left side) -->
+  <g transform="translate(80, 120)">
+    <!-- Circular background -->
+    <circle cx="80" cy="80" r="75" fill="url(#steelGradient)" filter="url(#metalGlow)"/>
+    <circle cx="80" cy="80" r="73" fill="none" stroke="url(#copperGradient)" stroke-width="2"/>
+
+    <!-- Industrial Mark centered -->
+    <g transform="translate(30, 34)">
+      <!-- Main structural beam -->
+      <rect x="0" y="12" width="100" height="24" rx="4" fill="url(#steelGradient)" filter="url(#metalGlow)"/>
+      <!-- Top flange -->
+      <rect x="-6" y="6" width="112" height="6" rx="2" fill="url(#steelGradient)"/>
+      <!-- Bottom flange -->
+      <rect x="-6" y="36" width="112" height="6" rx="2" fill="url(#steelGradient)"/>
+
+      <!-- Weld seam - copper accent -->
+      <line x1="50" y1="6" x2="50" y2="42" stroke="url(#copperGradient)" stroke-width="6" stroke-linecap="round" filter="url(#metalGlow)"/>
+      <circle cx="50" cy="24" r="8" fill="url(#copperGradient)" filter="url(#metalGlow)"/>
+
+      <!-- Rivet details -->
+      <circle cx="16" cy="24" r="5" fill="#3a3f44"/>
+      <circle cx="84" cy="24" r="5" fill="#3a3f44"/>
+      <circle cx="16" cy="24" r="2.5" fill="#5a6066"/>
+      <circle cx="84" cy="24" r="2.5" fill="#5a6066"/>
+    </g>
+  </g>
+
+  <!-- Wordmark (right side) -->
+  <g transform="translate(280, 160)">
+    <!-- RADHESHYAM -->
+    <text x="0" y="0" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="56" letter-spacing="-1" fill="white">RADHESHYAM</text>
+    <!-- KREESHI AUJAR -->
+    <text x="0" y="70" font-family="Space Grotesk, sans-serif" font-weight="500" font-size="28" letter-spacing="4.5" fill="url(#copperGradient)">KREESHI AUJAR</text>
+    <!-- Divider line -->
+    <line x1="0" y1="58" x2="420" y2="58" stroke="url(#copperGradient)" stroke-width="3" stroke-dasharray="16 8" opacity="0.7"/>
+
+    <!-- Tagline -->
+    <text x="0" y="130" font-family="Inter, sans-serif" font-weight="400" font-size="22" fill="#ddd9d1">Custom Metal Fabrication &amp; Welding</text>
+    <text x="0" y="165" font-family="Inter, sans-serif" font-weight="500" font-size="18" letter-spacing="2" fill="#c66a3d">HETAUDA, NEPAL · EST. 2055 BS</text>
+  </g>
+
+  <!-- Bottom accent line -->
+  <rect x="80" y="550" width="1040" height="1" fill="url(#copperGradient)" opacity="0.3"/>
 </svg>
