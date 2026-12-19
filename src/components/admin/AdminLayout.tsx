@@ -1,10 +1,10 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, Navigate } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "../../context/AuthContext";
 import { useEffect, useState } from "react";
 
 export function AdminLayout() {
-  const { loading, isAdmin } = useAuth();
+  const { loading, isAdmin, isConfigured } = useAuth();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -41,15 +41,24 @@ export function AdminLayout() {
     );
   }
 
-  if (!isAdmin) {
+  if (!isConfigured) {
     return (
       <div className="min-h-screen bg-foundry flex items-center justify-center">
         <div className="text-center p-8">
-          <h1 className="text-2xl font-bold text-white mb-4">Access Denied</h1>
-          <p className="text-white/60">Please log in to access the admin dashboard.</p>
+          <h1 className="text-2xl font-bold text-white mb-4">Admin Not Configured</h1>
+          <p className="text-white/60 mb-6">
+            Firebase is not configured. Add VITE_FIREBASE_* environment variables to enable the admin dashboard.
+          </p>
+          <a href="/" className="inline-flex items-center gap-2 px-4 py-2 bg-copper text-foundry font-semibold rounded-lg hover:bg-copper/90 transition-colors">
+            Back to Website
+          </a>
         </div>
       </div>
     );
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/admin/login" replace />;
   }
 
   return (
