@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import { createStory, updateStory, getStoryById, type Story, type StoryCategory } from "../../lib/stories";
 import { uploadStoryImage, uploadMultipleImages, deleteStoryImage, validateImageFile } from "../../lib/storage";
 import { Timestamp } from "firebase/firestore";
@@ -52,6 +53,7 @@ const STATUS_OPTIONS = [
 export function StoryEditor() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const isEditing = !!id;
 
   const [title, setTitle] = useState("");
@@ -226,7 +228,7 @@ export function StoryEditor() {
         category,
         status: newStatus || status,
         scheduledAt: newStatus === "scheduled" || status === "scheduled" ? Timestamp.fromDate(scheduledAt!) : null,
-        authorId: "admin",
+        authorId: user?.uid || "unknown",
       };
 
       if (isEditing && id) {

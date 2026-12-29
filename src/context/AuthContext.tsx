@@ -3,6 +3,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
+  getIdTokenResult,
   type User,
 } from "firebase/auth";
 import { auth, hasFirebaseConfig } from "../lib/firebase";
@@ -30,9 +31,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const adminUids = (import.meta.env.VITE_ADMIN_UIDS || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
-      setIsAdmin(!!currentUser);
+      if (!currentUser) {
+        setIsAdmin(false);
+        setLoading(false);
+        return;
+      }
+      try {
+        const tokenResult = await getIdTokenResult(currentUser, true);
+        setIsAdmin(tokenResult.claims.admin === true || adminUids.includes(currentUser.uid));
+      } catch {
+        setIsAdmin(adminUids.includes(currentUser.uid));
+      }
       setLoading(false);
     });
 
