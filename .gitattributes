@@ -112,7 +112,7 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
-public/reference/*.webp filter=lfs diff=lfs merge=lfs -text
-public/images/*.webp filter=lfs diff=lfs merge=lfs -text
+public/reference/*.webp -text
+public/images/*.webp -text
 public/reference/*.webp !text !filter !merge !diff
 public/images/*.webp !text !filter !merge !diff
